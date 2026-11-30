@@ -507,6 +507,7 @@ async def realrate(interaction: discord.Interaction, film: str, rating: float):
     else:
         rating = (((rating%1)-0.7)/0.3)+letterbase(rating)+2
 
+    print(f"converted rating: {rating}")
 
     try:
         response = await rateFilm(nameconvert(interaction.user.name),film,rating)
