@@ -471,7 +471,7 @@ async def goofy(interaction: discord.Interaction, message: str):
     await interaction.response.send_message(message)
     return
 
-@bot.tree.command(name="realrate", description="use a real number between one and ten to rate a film", guild=guild)
+@bot.tree.command(name="realrate", description="use a real number between 5 and 10 to rate a film", guild=guild)
 @discord.app_commands.autocomplete(film=picks_autocomplete)
 async def realrate(interaction: discord.Interaction, film: str, rating: float):
     if not 5 <= rating <= 10:
@@ -492,18 +492,20 @@ async def realrate(interaction: discord.Interaction, film: str, rating: float):
         # case 11: return "A-"
         # case 12: return "A"
         # case 13: return "A+"
+    # 6 -> 2, 7 -> 5, 8 -> 8, 9 -> 11
+    # 3x - 16
+    def letterbase(num):
+        num = num - (num%1)
+        return (3*num) - 16
+
     if rating < 6:
         rating = (rating - 5)
-    elif rating < 9:
-        rating = (rating * 3) - 16
+    elif rating%1 < 0.3:
+        rating = ((rating%1)/0.3)+letterbase(rating)
+    elif rating%1 < 0.7:
+        rating = (((rating%1)-0.3)/0.4)+letterbase(rating)+1
     else:
-        rating = (rating * 2) - 7
-    # elif rating < 8:
-    #     rating = ((rating - 7)*3)+5
-    # elif rating < 9:
-    #     rating = ((rating - 8)*3)+8
-    # elif rating < 9:
-    #     rating = ((rating - 8)*3)+8
+        rating = (((rating%1)-0.7)/0.3)+letterbase(rating)+2
 
 
     try:

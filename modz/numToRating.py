@@ -1,10 +1,36 @@
+# case 1:  return "F"
+# case 2:  return "D-"
+# case 3:  return "D"
+# case 4:  return "D+"
+# case 5:  return "C-"
+# case 6:  return "C"
+# case 7:  return "C+"
+# case 8:  return "B-"
+# case 9: return "B"
+# case 10: return "B+"
+# case 11: return "A-"
+# case 12: return "A"
+# case 13: return "A+"
+
+def basenum(num):
+    return num - (num%1)
+
+def gradenum(num):
+    return (basenum(num)+16)/3
+
+def fracconvert(num):
+    if num < (1/3):
+        return num*0.9
+    elif num < (2/3):
+        return (num*1.2)-0.1
+    else:
+        return (num*.9)+0.5
+
 def convert(num):
     if num < 2:
         num = num + 4
-    elif num < 11:
-        num = ((num - 2)/3)+6
     else:
-        num = ((num - 11)/2)+9
+        num = basenum(gradenum(num))+fracconvert(num%1)
     return num
 
 
