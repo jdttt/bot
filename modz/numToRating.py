@@ -20,11 +20,11 @@ def gradenum(num):
 
 def fracconvert(num):
     if num < (1/3):
-        return num*0.9
+        return num*.1
     elif num < (2/3):
-        return (num*1.2)-0.1
+        return (((num-(1/3))/(1/3))*0.4)+0.3
     else:
-        return (num*.9)+0.5
+        return (((num-(2/3))/(1/3))*0.3)+0.7
 
 def convert(num):
     if num < 2:
