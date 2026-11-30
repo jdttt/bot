@@ -498,12 +498,17 @@ async def realrate(interaction: discord.Interaction, film: str, rating: float):
         num = num - (num%1)
         return (3*num) - 16
 
+    rating_frac_part = rating%1
     if rating < 6:
         rating = (rating - 5)
-    elif rating%1 < 0.3:
-        rating = ((rating%1)/0.3)+letterbase(rating)
+    elif rating_frac_part < 0.3:
+        rating = (rating_frac_part/0.3)+letterbase(rating)
+    elif rating_frac_part == 0.3:
+        rating = letterbase(rating)+1
     elif rating%1 < 0.7:
         rating = (((rating%1)-0.3)/0.4)+letterbase(rating)+1
+    elif rating_frac_part == 0.7:
+        rating = letterbase(rating)+2
     else:
         rating = (((rating%1)-0.7)/0.3)+letterbase(rating)+2
 
