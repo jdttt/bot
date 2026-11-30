@@ -29,8 +29,30 @@ def fracconvert(num):
 def convert(num):
     if num < 2:
         num = num + 4
+    elif 2 <= num < 3:
+        num = ((num-2)*.3)+6
+    elif 3 <= num < 4:
+        num = ((num-3)*.4)+6.3
+    elif 4 <= num < 5:
+        num = ((num-4)*.3)+6.7
+    elif 5 <= num < 6:
+        num = ((num-5)*.3)+7
+    elif 6 <= num < 7:
+        num = ((num-6)*.4)+7.3
+    elif 7 <= num < 8:
+        num = ((num-7)*.3)+7.7
+    elif 8 <= num < 9:
+        num = ((num-8)*.3)+8
+    elif 9 <= num < 10:
+        num = ((num-9)*.4)+8.3
+    elif 10 <= num < 11:
+        num = ((num-10)*.3)+8.7
+    elif 11 <= num < 12:
+        num = ((num-11)*.3)+9
+    elif 12 <= num < 13:
+        num = ((num-12)*.4)+9.3
     else:
-        num = basenum(gradenum(num))+fracconvert(num%1)
+        num = ((num-13)*.3)+9.7
     return num
 
 

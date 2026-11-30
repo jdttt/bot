@@ -503,14 +503,10 @@ async def realrate(interaction: discord.Interaction, film: str, rating: float):
         rating = (rating - 5)
     elif rating_frac_part < 0.3:
         rating = (rating_frac_part/0.3)+letterbase(rating)
-    elif rating_frac_part == 0.3:
-        rating = letterbase(rating)+1
-    elif rating%1 < 0.7:
-        rating = (((rating%1)-0.3)/0.4)+letterbase(rating)+1
-    elif rating_frac_part == 0.7:
-        rating = letterbase(rating)+2
+    elif rating_frac_part < 0.7:
+        rating = ((rating_frac_part-0.3)/0.4)+letterbase(rating)+1
     else:
-        rating = (((rating%1)-0.7)/0.3)+letterbase(rating)+2
+        rating = ((rating_frac_part-0.7)/0.3)+letterbase(rating)+2
 
     print(f"converted rating: {rating}")
 
