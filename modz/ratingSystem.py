@@ -143,7 +143,7 @@ async def rateFilm(user: str, film: str, rating: int | float) -> str:
     # returning a success message to post
     try: 
         rating = getRating(user_id,film_id)
-        return f"{user.title()} has given {string.capwords(film)} a rating of {numToRating(rating)}."
+        return f"{user.title()} has given {string.capwords(film)} a rating of {numToRating(rating)} (i.e., approximately, {numToRating(round(rating,0))})."
     except Exception as e:
         raise e
 
