@@ -73,4 +73,4 @@ def numToRating(num):
         case 11: return "A-"
         case 12: return "A"
         case 13: return "A+"
-        case _: return f"{round(convert(num),3)} (which is higher than {numToRating(num - num%1)} but lower than {numToRating((num - num%1) + 1)})"
+        case _: return f"{round(convert(num),3)}"
